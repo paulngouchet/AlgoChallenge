@@ -7,7 +7,8 @@ def merge(nums1, nums2):
         if nums1[i] <= nums2[j]:
             result.append(nums1[i])
             i += 1
-        elif nums2[i] <= nums1[i]:
+        # nums2 has its own index j, using i here crashed or looped forever
+        elif nums2[j] <= nums1[i]:
             result.append(nums2[j])
             j += 1
 

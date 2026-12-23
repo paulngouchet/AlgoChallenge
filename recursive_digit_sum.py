@@ -37,17 +37,7 @@ sum = 0
 number in list:
 sum += int(number)
 return sum
-''''
-
-
-def generate(n,k):
-    str_number = list(n)
-    initial = copy.deepcopy(str_number)
-    for i in range(k - 1):
-        str_number.extend(initial)
-    #print(str_number)
-    return str_number
-
+'''
 def summation(str_number):
     sum = 0
     for num in str_number:
@@ -63,9 +53,6 @@ def recursion(str_number):
         return recursion(new_number)
 
 def superDigit(n, k):
-    str_number = generate(n,k)
-
-    if len(str_number) == 1:
-        return int(str_number[0])
-
-    return recursion(str_number)
+    # n repeated k times has k times the same sum of digits, so the big number is never built
+    first_sum = int("".join(summation(n)))
+    return recursion(list(str(first_sum * k)))

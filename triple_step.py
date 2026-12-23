@@ -10,6 +10,10 @@ K(n) = K(n-3) + K(n-2) + K(n - 1)
 '''
 
 def ways(n):
+    # Without this the recursion goes below 1 and never stops
+    if n < 1:
+        raise ValueError('n must be 1 or more')
+
     if n == 1 :
         return 1
     if n == 2:
