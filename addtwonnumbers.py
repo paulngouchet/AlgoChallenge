@@ -26,17 +26,34 @@ def extract(l1):
 
 def combine(array_list):
     size = len(array_list)
-    sum = 0
-    # 4
-    for i in range(size - 1, -1):
-        step = (i * 10) * array_list[i]
-        sum += step
+    total = 0
+    # Going from the biggest digit to the units, the step -1 was missing so the loop never ran
+    for i in range(size - 1, -1, -1):
+        # The digit at index i is worth 10**i, not i * 10
+        step = (10 ** i) * array_list[i]
+        total += step
 
-    return sum
+    return total
 
 
-def sum(integer1, integer2):
+# Renamed from sum, it was hiding the python builtin
+def sum_digits(integer1, integer2):
     final_sum = integer1 + integer2
     return [int(i) for i in str(final_sum)]
 
-def sum2list():
+# Same node as LeetCode
+class ListNode:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+
+# 4th function of the plan above, sum_digits gives the biggest digit first
+# so adding each one in front leaves the units at the head
+def sum2list(digits):
+    head = None
+    for digit in digits:
+        head = ListNode(digit, head)
+    return head
+
+def add_two_numbers(l1, l2):
+    return sum2list(sum_digits(combine(extract(l1)), combine(extract(l2))))

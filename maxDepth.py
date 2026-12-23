@@ -17,4 +17,4 @@ def maxDepth(self, root):
         
         leftDepth = self.maxDepth(root.left)
         rightDepth = self.maxDepth(root.right)
-        return (max(leftDepth, rightDepth) + 1) start at -1 since i will return the depth when i am after the leaf when it null
+        return (max(leftDepth, rightDepth) + 1) # start at -1 since i will return the depth when i am after the leaf when it null
