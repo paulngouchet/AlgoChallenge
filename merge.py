@@ -1,8 +1,10 @@
+# Merge sort, first version. merge_sort.py is the second version
 def merge(left, right):
     """Merge sort merging function."""
     left_index, right_index = 0, 0
     result = []
     
+    # Take the smallest first value of the 2 lists until one is empty
     while left_index < len(left) and right_index < len(right):
         if left[left_index] < right[right_index]:
             result.append(left[left_index])
@@ -11,6 +13,7 @@ def merge(left, right):
             result.append(right[right_index])
             right_index += 1
 
+    # One of these is empty, the other has the values left and they are already sorted
     result += left[left_index:]
     result += right[right_index:]
     return result
@@ -26,4 +29,5 @@ def merge_sort(array):
     right = merge_sort(array[half:])
     return merge(left, right)
 
+# Quick check when running the file
 print(merge_sort([1, 5, 6, 8, 3, 0]))
