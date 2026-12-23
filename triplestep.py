@@ -1,3 +1,5 @@
+# Draft notes for the triple step problem, not runnable python
+# The working versions are triple_step.py and dynamic_triplestep.py
 '''triple step
 How many possible ways to run up the n stairs
 1 2 3
@@ -11,6 +13,7 @@ example 1 + (n - 1)
 1 + 2 = 1 + 1 + (n - 1 -1 )
 combination for 1 - base case n = 1 - recursion the base case is'''
 
+# Pseudo code of the recursion, list would keep one combination of steps
 recursive(list, n)
 
 if n == 1:
@@ -22,6 +25,7 @@ if n == 2: #if n = 2 then answer 2 or 1 + 1 - append ->
 if n == 3
   list.append(3) or list.append(1) list.append(1), list.append(1)   or list.append(2) list.append(1)     # function for all the possible combination of 3 - 2 - 1
 
+# Working out the formula by hand from ways(1), ways(2) and ways(3)
 # what is the main case
 
 recursive(list, n)
